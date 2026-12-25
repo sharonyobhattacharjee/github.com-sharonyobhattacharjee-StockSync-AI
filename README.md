@@ -1,4 +1,5 @@
 # StockSync AI
+live- https://stocksync-p4ovyh02e-sharonyobhattacharjees-projects.vercel.app/login
 
 **Inventory-aware point of sale and retail operations platform**
 
