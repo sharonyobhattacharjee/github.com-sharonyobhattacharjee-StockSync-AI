@@ -13,7 +13,11 @@ export async function acquireCashSessionOpenLock(
 ) {
   const lockKey = `cash-session-open:${shopId}:${userId}`;
 
-  await db.$queryRaw`SELECT pg_advisory_xact_lock(hashtext(${lockKey}))`;
+  // pg_advisory_xact_lock returns PostgreSQL's `void` type.
+  // Use $executeRaw so Prisma does not try to deserialize that value as a row.
+  await db.$executeRaw`
+    SELECT pg_advisory_xact_lock(hashtext(${lockKey}))
+  `;
 }
 
 export const REGISTER_DENOMINATIONS = [
