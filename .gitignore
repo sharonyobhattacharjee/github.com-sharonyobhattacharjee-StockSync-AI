@@ -11,3 +11,5 @@ public/uploads/products/*
 !public/uploads/products/.gitkeep
 .env.*
 !.env.example
+.vercel
+.neon

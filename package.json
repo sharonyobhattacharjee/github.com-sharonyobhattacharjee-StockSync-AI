@@ -20,6 +20,7 @@
     "test:coverage": "vitest run --coverage"
   },
   "dependencies": {
+    "@neon/config": "^1.19.0",
     "@prisma/client": "^6.19.2",
     "bcryptjs": "^2.4.3",
     "framer-motion": "^12.26.2",

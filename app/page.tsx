@@ -15,7 +15,7 @@ export default async function HomePage() {
           <div className="mb-5 inline-flex rounded-full border border-emerald-200 bg-emerald-50 px-4 py-1.5 text-sm font-semibold text-emerald-700">
             Retail-ready POS • Inventory • Procurement • Reporting
           </div>
-          <h1 className="text-5xl font-black tracking-tight text-stone-900 md:text-6xl">Run a real store, not a school project.</h1>
+          <h1 className="text-5xl font-black tracking-tight text-stone-900 md:text-6xl">Run a real store online.</h1>
           <p className="mt-6 max-w-2xl text-lg leading-8 text-stone-600">
             StockSync helps shop owners, managers, and cashiers handle onboarding, products, suppliers, purchases, checkout, receipts, stock movement, settings, and business reporting in one clean workspace.
           </p>
