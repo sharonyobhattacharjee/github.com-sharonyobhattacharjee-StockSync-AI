@@ -1,0 +1,17 @@
+StockSync Batch 5 - GST reporting and invoice presentation
+
+Files included:
+- lib/gst-reporting.ts: aggregates recorded sale-item GST snapshots and linked returned-item GST.
+- app/api/reports/gst/route.ts: permission-protected JSON and CSV endpoint.
+- app/(app)/reports/gst/page.tsx: GST report UI and CSV export.
+- components/reports/ReportsNav.tsx: adds GST reports navigation.
+- components/receipts/ThermalReceipt.tsx and app/print/receipt/[id]/page.tsx: adds GSTIN/state/place-of-supply, HSN/SAC and tax component presentation to the existing receipt.
+
+No Prisma schema or migration is included. Batch 5 intentionally does not overwrite the Batch 4 schema or migration.
+
+Important reporting limitations:
+- GST report uses tax snapshots saved on completed sale items.
+- Return tax reversal is calculated only for adjustment RETURN items linked to their original SaleItem.
+- Legacy/unlinked adjustments cannot be reliably tax-reversed.
+- Customer GSTIN is read from the current customer record because the current schema does not snapshot it on Sale.
+- This is an operational GST summary/invoice display, not a statutory compliance certification or GST portal filing.

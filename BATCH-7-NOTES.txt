@@ -1,0 +1,97 @@
+StockSync AI — Batch 7: Inventory Ledger and Stock Integrity
+==========================================================
+
+Purpose
+-------
+Strengthen the existing inventory ledger without replacing the existing stock
+model or deleting historical data.
+
+What changed
+------------
+1. Added lib/inventory-ledger.ts as the shared path for stock-changing writes.
+2. New inventory movements record:
+   - reference type and reference ID
+   - idempotency key
+   - balance before and after
+   - event time (createdAt) and system record time (recordedAt)
+3. Stock decrements now use an atomic conditional database update. A request
+   cannot reduce stock below zero even when two users act at the same time.
+4. All stock movement write paths in the supplied Batch 7 source files now use
+   the shared ledger helper:
+   - sales
+   - purchase receiving
+   - supplier returns
+   - stock transfer dispatch and receipt
+   - stock-count posting
+   - sale voids, refunds/restocks and exchanges
+   - manual adjustments
+   - product creation and onboarding opening stock
+5. Purchase receiving now records an idempotency key and guards purchase-item
+   received quantities against concurrent updates.
+6. Stock-count posting now accounts for movements recorded after the count
+   snapshot whose event time was before the physical count. This avoids
+   overwriting valid sales/receipts that happened while a count was underway.
+7. Status transitions for stock counts, supplier returns and transfers use
+   conditional updates to prevent two users from posting the same operation.
+8. Sale void/refund/exchange operations use an optimistic concurrency guard.
+9. Inventory movement history now prevents hard deletion of a product that has
+   stock movement records. Existing product archive behaviour is preserved.
+10. Added tests for idempotent ledger writes, atomic stock decrement, opening
+    stock snapshots and count adjustment calculations.
+
+Database migration
+------------------
+Migration:
+  prisma/migrations/20261225200000_inventory_ledger_integrity/migration.sql
+
+The migration is additive:
+- It does not reset, delete, or recreate the database.
+- It does not change existing product stock quantities.
+- Existing inventory movement rows are preserved.
+- Historical balanceBefore/balanceAfter values remain NULL because they cannot
+  be reconstructed safely.
+- Existing recordedAt values are initialised from their existing createdAt.
+- Existing counted stock-count rows receive countedAt from updatedAt as the
+  best available historical approximation.
+- Existing PurchaseReceipt rows remain valid with a NULL idempotencyKey.
+
+Idempotency notes
+-----------------
+- Sales accept the existing clientRequestId or an Idempotency-Key request
+  header. Reuse the same key when retrying the same sale request.
+- Purchase receiving accepts an Idempotency-Key request header. Reuse the same
+  key for retries of the same receiving payload.
+- Manual inventory adjustments accept an idempotencyKey in the request body
+  or an Idempotency-Key request header.
+- If a caller does not provide a key, the API generates one for that request.
+  Such a generated key cannot identify a later, separate retry as the same
+  request. Existing internal workflows also have stable operation keys and
+  conditional status transitions.
+
+Important compatibility note
+----------------------------
+This batch does not introduce location-level balances or separate sellable,
+reserved, damaged, quarantined and in-transit stock buckets. Those are planned
+for Batch 8. The current Product.stockQty remains the existing sellable-stock
+balance for compatibility.
+
+Apply and verify
+----------------
+From the existing project directory:
+
+  cd ~/Downloads/StockSync-main
+  unzip -o ~/Downloads/StockSync-Batch-7-Inventory-Ledger-Rewritten.zip -d .
+  npx prisma validate
+  npx prisma generate
+  npx prisma migrate deploy
+  npm test
+  npm run typecheck
+  npm run build
+
+Do not run prisma migrate reset, prisma db push, or npm run seed.
+
+Verification status
+-------------------
+The ZIP and TypeScript syntax were checked during preparation. The full Prisma
+typecheck, Vitest suite and Next.js production build must be run in the user's
+existing project after applying the migration.

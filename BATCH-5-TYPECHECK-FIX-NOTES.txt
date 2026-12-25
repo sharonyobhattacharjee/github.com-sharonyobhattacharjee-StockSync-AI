@@ -1,0 +1,14 @@
+StockSync Batch 5 TypeScript Fix
+
+Replace the two files in your existing StockSync-main folder:
+- lib/auth/validation.ts
+- app/(app)/products/page.tsx
+
+Fixes:
+1. Restores the GST stateCode validation fields for shop settings and customers,
+   which Batch 3 API routes expect.
+2. Converts Product.gstRate (Prisma Decimal) to string before passing it to
+   ProductManager, matching the Batch 4 ProductManager type.
+3. Keeps the Indian rupee fallback on the products page.
+
+No schema changes and no database migration are included.

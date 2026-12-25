@@ -1,0 +1,13 @@
+node_modules
+.next
+.env
+.env.local
+coverage
+dist
+prisma/dev.db
+*.log
+*.tsbuildinfo
+public/uploads/products/*
+!public/uploads/products/.gitkeep
+.env.*
+!.env.example

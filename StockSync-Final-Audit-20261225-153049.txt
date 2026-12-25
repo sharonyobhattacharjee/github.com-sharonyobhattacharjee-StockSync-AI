@@ -1,0 +1,429 @@
+======================================================
+          STOCKSYNC AI — FINAL PROJECT AUDIT
+======================================================
+Date: Fri Dec 25 15:30:49 IST 2026
+Directory: /Users/sharonyobhattacharjee/Downloads/StockSync-main
+
+1. BASIC ENVIRONMENT
+Node: v24.15.0
+NPM: 11.12.1
+Operating system: Darwin SHARONYOs-MacBook-Air.local 25.5.0 Darwin Kernel Version 25.5.0: Tue Jun  9 22:26:22 PDT 2026; root:xnu-12377.121.10~1/RELEASE_ARM64_T8132 arm64
+
+
+------------------------------------------------------
+CHECK: Project package.json exists
+------------------------------------------------------
+RESULT: PASS
+
+------------------------------------------------------
+CHECK: Prisma schema exists
+------------------------------------------------------
+RESULT: PASS
+
+------------------------------------------------------
+CHECK: Prisma migrations directory exists
+------------------------------------------------------
+RESULT: PASS
+
+------------------------------------------------------
+CHECK: Next.js app directory exists
+------------------------------------------------------
+RESULT: PASS
+
+------------------------------------------------------
+CHECK: Source library exists
+------------------------------------------------------
+RESULT: PASS
+
+------------------------------------------------------
+CHECK: Components directory exists
+------------------------------------------------------
+RESULT: PASS
+
+------------------------------------------------------
+CHECK: Tests directory exists
+------------------------------------------------------
+RESULT: PASS
+
+------------------------------------------------------
+CHECK: Environment example exists
+------------------------------------------------------
+RESULT: PASS
+
+------------------------------------------------------
+CHECK: Local .env file exists
+------------------------------------------------------
+RESULT: PASS
+
+------------------------------------------------------
+CHECK: node_modules exists
+------------------------------------------------------
+RESULT: PASS
+
+2. PROJECT CONFIGURATION
+
+------------------------------------------------------
+CHECK: Package scripts can be read
+------------------------------------------------------
+RESULT: PASS
+
+------------------------------------------------------
+CHECK: Batch 12 intelligence module exists
+------------------------------------------------------
+RESULT: PASS
+
+------------------------------------------------------
+CHECK: Batch 12 notifications module exists
+------------------------------------------------------
+RESULT: PASS
+
+------------------------------------------------------
+CHECK: Batch 12 worker module exists
+------------------------------------------------------
+RESULT: PASS
+
+------------------------------------------------------
+CHECK: Batch 12 intelligence API exists
+------------------------------------------------------
+RESULT: PASS
+
+------------------------------------------------------
+CHECK: Batch 12 intelligence page exists
+------------------------------------------------------
+RESULT: PASS
+
+------------------------------------------------------
+CHECK: Batch 12 intelligence tests exist
+------------------------------------------------------
+RESULT: PASS
+
+3. DEPENDENCY INTEGRITY
+
+------------------------------------------------------
+CHECK: NPM dependency tree
+------------------------------------------------------
+stocksync-ai@2.0.0 /Users/sharonyobhattacharjee/Downloads/StockSync-main
+├── @emnapi/core@1.9.2 extraneous
+├── @emnapi/runtime@1.9.2 extraneous
+├── @emnapi/wasi-threads@1.2.1 extraneous
+├── @napi-rs/wasm-runtime@0.2.12 extraneous
+├── @prisma/client@6.19.3
+├── @tailwindcss/postcss@4.2.2
+├── @tybys/wasm-util@0.10.1 extraneous
+├── @types/bcryptjs@2.4.6
+├── @types/node@20.19.39
+├── @types/nodemailer@8.0.0
+├── @types/react-dom@19.2.3
+├── @types/react@19.2.14
+├── @vitest/coverage-v8@4.1.2
+├── bcryptjs@2.4.3
+├── eslint-config-next@16.1.1
+├── eslint@9.39.4
+├── framer-motion@12.38.0
+├── next-auth@5.0.0-beta.30
+├── next@16.1.1
+├── nodemailer@7.0.13
+├── prisma@6.19.3
+├── react-dom@19.2.3
+├── react@19.2.3
+├── tailwindcss@4.2.2
+├── ts-node@10.9.2
+├── typescript@5.9.3
+├── vitest@4.1.2
+└── zod@3.25.76
+
+RESULT: PASS
+
+4. PRISMA VALIDATION
+
+------------------------------------------------------
+CHECK: Prisma schema validation
+------------------------------------------------------
+Environment variables loaded from .env
+Prisma schema loaded from prisma/schema.prisma
+The schema at prisma/schema.prisma is valid 🚀
+RESULT: PASS
+
+------------------------------------------------------
+CHECK: Prisma client generation
+------------------------------------------------------
+Environment variables loaded from .env
+Prisma schema loaded from prisma/schema.prisma
+
+✔ Generated Prisma Client (v6.19.3, engine=binary) to ./node_modules/@prisma/client in 176ms
+
+Start by importing your Prisma Client (See: https://pris.ly/d/importing-client)
+
+Tip: Want to turn off tips and other hints? https://pris.ly/tip-4-nohints
+
+RESULT: PASS
+
+5. DATABASE MIGRATION STATUS
+This checks migration status only. It does not deploy migrations.
+
+------------------------------------------------------
+CHECK: Prisma migration status
+------------------------------------------------------
+Environment variables loaded from .env
+Prisma schema loaded from prisma/schema.prisma
+Datasource "db": PostgreSQL database "vertex_pos", schema "public" at "localhost:5432"
+
+32 migrations found in prisma/migrations
+
+Database schema is up to date!
+RESULT: PASS
+
+6. AUTOMATED TESTS
+
+------------------------------------------------------
+CHECK: Complete automated test suite
+------------------------------------------------------
+
+> stocksync-ai@2.0.0 test
+> vitest run
+
+
+[1m[46m RUN [49m[22m [36mv4.1.2 [39m[90m/Users/sharonyobhattacharjee/Downloads/StockSync-main[39m
+
+ [32m✓[39m tests/lib/format.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 15[2mms[22m[39m
+ [32m✓[39m tests/lib/payments.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 2[2mms[22m[39m
+ [32m✓[39m tests/lib/offline-checkout.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 23[2mms[22m[39m
+ [32m✓[39m tests/routes/auth-request-password-reset.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 51[2mms[22m[39m
+ [32m✓[39m tests/lib/purchases.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m tests/lib/inventory-intelligence.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m tests/lib/inventory-ledger.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m tests/routes/auth-register.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 138[2mms[22m[39m
+ [32m✓[39m tests/routes/register-sessions.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 142[2mms[22m[39m
+ [32m✓[39m tests/lib/register.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m tests/lib/slug.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 2[2mms[22m[39m
+ [32m✓[39m tests/lib/parked-sales.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 2[2mms[22m[39m
+ [32m✓[39m tests/lib/document-sequence.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m tests/lib/business-labels.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m tests/lib/permissions.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 2[2mms[22m[39m
+ [32m✓[39m tests/lib/barcode.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m tests/lib/stock-count-audit.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m tests/lib/discrepancies.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 1[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m18 passed[39m[22m[90m (18)[39m
+[2m      Tests [22m [1m[32m77 passed[39m[22m[90m (77)[39m
+[2m   Start at [22m 15:30:52
+[2m   Duration [22m 374ms[2m (transform 544ms, setup 106ms, import 664ms, tests 402ms, environment 2ms)[22m
+
+RESULT: PASS
+
+7. TYPESCRIPT
+
+------------------------------------------------------
+CHECK: TypeScript typecheck
+------------------------------------------------------
+
+> stocksync-ai@2.0.0 typecheck
+> tsc --noEmit
+
+RESULT: PASS
+
+8. CODE QUALITY
+
+------------------------------------------------------
+CHECK: ESLint
+------------------------------------------------------
+
+> stocksync-ai@2.0.0 lint
+> eslint .
+
+
+/Users/sharonyobhattacharjee/Downloads/StockSync-main/components/checkout/CheckoutClient.tsx
+   523:6  warning  React Hook useMemo has unnecessary dependencies: 'paymentSummary' and 'payments.length'. Either exclude them or remove the dependency array  react-hooks/exhaustive-deps
+  1111:6  warning  React Hook useEffect has a missing dependency: 'resumeParkedSale'. Either include it or remove the dependency array                          react-hooks/exhaustive-deps
+
+/Users/sharonyobhattacharjee/Downloads/StockSync-main/components/inventory/DiscrepancyManager.tsx
+  27:233  warning  React Hook useEffect has missing dependencies: 'investigators' and 'selected'. Either include them or remove the dependency array. If 'setAssigneeId' needs the current value of 'investigators', you can also switch to useReducer instead of useState and read 'investigators' in the reducer  react-hooks/exhaustive-deps
+
+/Users/sharonyobhattacharjee/Downloads/StockSync-main/components/products/ProductManager.tsx
+   826:27  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+  1027:31  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+✖ 5 problems (0 errors, 5 warnings)
+
+RESULT: PASS
+
+9. PRODUCTION BUILD
+
+------------------------------------------------------
+CHECK: Next.js production build
+------------------------------------------------------
+
+> stocksync-ai@2.0.0 build
+> prisma generate && next build
+
+Environment variables loaded from .env
+Prisma schema loaded from prisma/schema.prisma
+
+✔ Generated Prisma Client (v6.19.3, engine=binary) to ./node_modules/@prisma/client in 179ms
+
+Start by importing your Prisma Client (See: https://pris.ly/d/importing-client)
+
+Tip: Want to turn off tips and other hints? https://pris.ly/tip-4-nohints
+
+▲ Next.js 16.1.1 (Turbopack)
+- Environments: .env
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 2.4s
+  Running TypeScript ...
+  Collecting page data using 9 workers ...
+  Generating static pages using 9 workers (0/79) ...
+  Generating static pages using 9 workers (19/79) 
+  Generating static pages using 9 workers (39/79) 
+  Generating static pages using 9 workers (59/79) 
+✓ Generating static pages using 9 workers (79/79) in 135.0ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ƒ /
+├ ○ /_not-found
+├ ƒ /activity
+├ ƒ /api/auth/[...nextauth]
+├ ƒ /api/auth/register
+├ ƒ /api/auth/request-password-reset
+├ ƒ /api/auth/resend-verification
+├ ƒ /api/auth/reset-password
+├ ƒ /api/auth/verify-email
+├ ƒ /api/barcode/scan
+├ ƒ /api/categories
+├ ƒ /api/categories/[id]
+├ ƒ /api/cron/worker
+├ ƒ /api/customers
+├ ƒ /api/customers/[id]
+├ ƒ /api/discrepancies
+├ ƒ /api/discrepancies/[id]
+├ ƒ /api/discrepancies/[id]/evidence
+├ ƒ /api/inventory/adjust
+├ ƒ /api/inventory/adjustments
+├ ƒ /api/inventory/balances
+├ ƒ /api/inventory/conditions
+├ ƒ /api/inventory/export
+├ ƒ /api/inventory/locations
+├ ƒ /api/inventory/relocate
+├ ƒ /api/notifications
+├ ƒ /api/notifications/[id]
+├ ƒ /api/onboard
+├ ƒ /api/parked-sales
+├ ƒ /api/parked-sales/[id]
+├ ƒ /api/parked-sales/[id]/resume
+├ ƒ /api/products
+├ ƒ /api/products/[id]
+├ ƒ /api/products/[id]/batches
+├ ƒ /api/purchases
+├ ƒ /api/purchases/[id]
+├ ƒ /api/register/sessions
+├ ƒ /api/register/sessions/[id]/close
+├ ƒ /api/register/sessions/[id]/movements
+├ ƒ /api/register/sessions/[id]/reopen
+├ ƒ /api/register/sessions/[id]/review
+├ ƒ /api/reports/gst
+├ ƒ /api/reports/intelligence
+├ ƒ /api/reports/summary
+├ ƒ /api/sales
+├ ƒ /api/sales/[id]
+├ ƒ /api/sales/[id]/refund
+├ ƒ /api/sales/[id]/void
+├ ƒ /api/settings
+├ ƒ /api/staff
+├ ƒ /api/staff/[id]
+├ ƒ /api/staff/[id]/pin
+├ ƒ /api/staff/[id]/reset-password
+├ ƒ /api/stock-counts
+├ ƒ /api/stock-counts/[id]
+├ ƒ /api/suppliers
+├ ƒ /api/suppliers/[id]
+├ ƒ /api/suppliers/returns
+├ ƒ /api/suppliers/returns/[id]
+├ ƒ /api/transfers
+├ ƒ /api/transfers/[id]
+├ ƒ /api/uploads/products
+├ ƒ /api/user-shops
+├ ƒ /api/user-shops/active
+├ ƒ /api/worker/run-now
+├ ƒ /categories
+├ ƒ /checkout
+├ ƒ /customers
+├ ƒ /dashboard
+├ ƒ /discrepancies
+├ ○ /forgot-password
+├ ƒ /inventory
+├ ƒ /locations
+├ ○ /login
+├ ○ /onboard
+├ ƒ /parked-sales
+├ ƒ /print/barcode-labels
+├ ƒ /print/customer-statement/[id]
+├ ƒ /print/quote/[id]
+├ ƒ /print/receipt/[id]
+├ ƒ /print/receipt/test
+├ ƒ /print/refund/[id]
+├ ƒ /print/register-z-read/[id]
+├ ƒ /products
+├ ƒ /purchases
+├ ƒ /register/close
+├ ƒ /register/history
+├ ƒ /register/open
+├ ƒ /reports
+├ ƒ /reports/cashier
+├ ƒ /reports/gst
+├ ƒ /reports/intelligence
+├ ƒ /reports/inventory
+├ ƒ /reports/profit
+├ ƒ /reports/sales
+├ ƒ /reset-password
+├ ƒ /returns
+├ ƒ /sales
+├ ƒ /sales/[id]
+├ ƒ /sales/[id]/receipt
+├ ƒ /sales/[id]/refund
+├ ƒ /sales/[id]/void
+├ ƒ /scanner
+├ ƒ /settings
+├ ○ /signup
+├ ƒ /staff
+├ ƒ /staff/[id]
+├ ƒ /staff/new
+├ ƒ /stock-counts
+├ ƒ /stock-counts/[id]
+├ ƒ /suppliers
+├ ƒ /transfers
+└ ○ /verify-email
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+RESULT: PASS
+
+10. SECURITY AND CONFIGURATION REVIEW
+Checking for accidentally tracked environment files...
+RESULT: PASS — no tracked environment files detected
+
+Checking for obvious placeholder markers in application source...
+RESULT: PASS — no obvious placeholder markers found
+
+======================================================
+               FINAL AUDIT VERDICT
+======================================================
+Passed checks:   27
+Failed checks:   0
+Warnings:        0
+
+VERDICT: AUTOMATED CHECKS PASSED
+No failures or warnings were reported.
+
+Full report saved to:
+/Users/sharonyobhattacharjee/Downloads/StockSync-main/StockSync-Final-Audit-20261225-153049.txt
+
+IMPORTANT:
+Passing this audit does not prove every user workflow works.
+Manual end-to-end, permissions, concurrency and UI testing
+are still required before declaring the product complete.
+======================================================

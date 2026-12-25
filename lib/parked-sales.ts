@@ -1,0 +1,147 @@
+import { ParkedSale, ParkedSaleItem, Prisma, ShopRole, User } from '@prisma/client';
+import { hasRole } from '@/lib/authz';
+import { prisma } from '@/lib/prisma';
+import {
+  calculateParkedSaleTotals,
+  createQuoteReference,
+  getParkedSaleExpiresAt,
+  getParkedSaleTypeLabel,
+  PARKED_SALE_TTL_HOURS,
+  QUOTE_TTL_DAYS
+} from '@/lib/parked-sales-utils';
+
+type ParkedSalesDb = Prisma.TransactionClient | typeof prisma;
+
+type ParkedSaleRecord = ParkedSale & {
+  cashier?: Pick<User, 'id' | 'name' | 'email'> | null;
+  items: ParkedSaleItem[];
+};
+
+export type SerializedParkedSale = {
+  id: string;
+  shopId: string;
+  cashierUserId: string;
+  customerId: string | null;
+  cashierName: string;
+  cashierEmail: string | null;
+  customerName: string | null;
+  customerPhone: string | null;
+  title: string | null;
+  quoteReference: string | null;
+  type: ParkedSale['type'];
+  notes: string | null;
+  subtotal: string;
+  taxAmount: string;
+  discountAmount: string;
+  totalAmount: string;
+  status: ParkedSale['status'];
+  expiresAt: string;
+  resumedAt: string | null;
+  cancelledAt: string | null;
+  createdAt: string;
+  updatedAt: string;
+  itemCount: number;
+  items: Array<{
+    id: string;
+    productId: string;
+    productVariantId: string | null;
+    productName: string;
+    variantLabel: string | null;
+    qty: number;
+    unitPrice: string;
+    lineTotal: string;
+    hsnSacCode: string | null;
+    gstRate: string;
+    taxableValue: string;
+    taxAmount: string;
+    cgstAmount: string;
+    sgstAmount: string;
+    igstAmount: string;
+    createdAt: string;
+  }>;
+};
+
+export {
+  PARKED_SALE_TTL_HOURS,
+  QUOTE_TTL_DAYS,
+  getParkedSaleExpiresAt,
+  createQuoteReference,
+  getParkedSaleTypeLabel,
+  calculateParkedSaleTotals
+};
+
+export async function cleanupExpiredParkedSales(db: ParkedSalesDb, shopId: string) {
+  return db.parkedSale.updateMany({
+    where: {
+      shopId,
+      status: 'HELD',
+      expiresAt: {
+        lt: new Date()
+      }
+    },
+    data: {
+      status: 'EXPIRED'
+    }
+  });
+}
+
+export function getParkedSaleVisibilityWhere(shopId: string, role: ShopRole, userId: string) {
+  return {
+    shopId,
+    status: 'HELD' as const,
+    expiresAt: {
+      gt: new Date()
+    },
+    ...(hasRole(role, 'MANAGER') ? {} : { cashierUserId: userId })
+  };
+}
+
+export function canManageAllParkedSales(role: ShopRole) {
+  return hasRole(role, 'MANAGER');
+}
+
+export function serializeParkedSale(record: ParkedSaleRecord): SerializedParkedSale {
+  return {
+    id: record.id,
+    shopId: record.shopId,
+    cashierUserId: record.cashierUserId,
+    customerId: record.customerId ?? null,
+    cashierName: record.cashier?.name ?? record.cashier?.email?.split('@')[0] ?? 'Cashier',
+    cashierEmail: record.cashier?.email ?? null,
+    customerName: record.customerName ?? null,
+    customerPhone: record.customerPhone ?? null,
+    title: record.title ?? null,
+    quoteReference: record.quoteReference ?? null,
+    type: record.type,
+    notes: record.notes ?? null,
+    subtotal: record.subtotal.toString(),
+    taxAmount: record.taxAmount.toString(),
+    discountAmount: record.discountAmount.toString(),
+    totalAmount: record.totalAmount.toString(),
+    status: record.status,
+    expiresAt: record.expiresAt.toISOString(),
+    resumedAt: record.resumedAt?.toISOString() ?? null,
+    cancelledAt: record.cancelledAt?.toISOString() ?? null,
+    createdAt: record.createdAt.toISOString(),
+    updatedAt: record.updatedAt.toISOString(),
+    itemCount: record.items.reduce((sum, item) => sum + item.qty, 0),
+    items: record.items.map((item) => ({
+      id: item.id,
+      productId: item.productId,
+      productVariantId: item.productVariantId ?? null,
+      productName: item.productName,
+      variantLabel: item.variantLabel ?? null,
+      qty: item.qty,
+      unitPrice: item.unitPrice.toString(),
+      lineTotal: item.lineTotal.toString(),
+      hsnSacCode: item.hsnSacCode ?? null,
+      gstRate: item.gstRate.toString(),
+      taxableValue: item.taxableValue.toString(),
+      taxAmount: item.taxAmount.toString(),
+      cgstAmount: item.cgstAmount.toString(),
+      sgstAmount: item.sgstAmount.toString(),
+      igstAmount: item.igstAmount.toString(),
+      createdAt: item.createdAt.toISOString()
+    }))
+  };
+}

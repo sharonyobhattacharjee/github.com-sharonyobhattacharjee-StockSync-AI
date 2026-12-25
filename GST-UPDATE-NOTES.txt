@@ -1,0 +1,37 @@
+StockSync GST state-split update
+================================
+
+Included
+--------
+- Adds a GST state-code field for the shop and customers.
+- Keeps the existing branch-wide GST rate and tax-inclusive / tax-exclusive setting.
+- Stores CGST, SGST and IGST amounts on new sales and saved carts/quotes.
+- Uses the shop state code and customer state code to classify a transaction:
+  same state -> CGST + SGST; different states -> IGST.
+- Stores the shop GSTIN and state/place-of-supply codes as sale snapshots.
+- Shows GST components on the sale detail, receipt and quote print views.
+- Includes an additive Prisma migration. Existing sales and parked sales are not recalculated.
+
+Important scope limitation
+--------------------------
+This is a branch-wide GST-rate implementation. It does not yet support a different GST
+rate or HSN/SAC code for each product, nor GST return exports, e-invoicing, e-way bills,
+or automated legal place-of-supply determination. If the customer state is blank, the
+shop state is used as the place of supply; if the shop state is also blank, the split is
+marked UNSPECIFIED and the total tax remains recorded without a CGST/SGST/IGST split.
+Confirm tax treatment and place-of-supply rules with your accountant before using this
+for statutory invoicing or GST filing.
+
+Apply safely
+------------
+1. Make a database backup first.
+2. Copy the included files into the existing StockSync-main folder, preserving paths.
+3. From the project folder run:
+     npx prisma generate
+     npx prisma migrate deploy
+     npm run typecheck
+     npm test
+4. Do not run a seed command or reset the database.
+
+The migration only adds nullable state-code columns and GST snapshot/component columns
+with zero defaults. It does not delete or rewrite existing transaction totals.

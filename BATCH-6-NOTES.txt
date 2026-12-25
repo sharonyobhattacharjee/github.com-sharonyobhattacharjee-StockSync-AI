@@ -1,0 +1,26 @@
+StockSync — Batch 6: Purchasing, Supplier GST and Purchase-side GST reporting
+
+Included changes
+- Added supplier GSTIN and two-digit GST state code fields, with GSTIN/state-prefix consistency validation.
+- Added purchase-order and purchase-item GST snapshots: HSN/SAC, rate, taxable value, CGST, SGST and IGST.
+- Uses the product GST rate and the shop's configured tax mode. GST-bearing purchases require usable branch and supplier state details at purchase entry.
+- Added supplier-invoice place-of-supply state code. Saving/updating the invoice recalculates the purchase tax split from the stored item GST rate and the invoice's place of supply (falling back to the supplier state only when the invoice field is blank).
+- Added source purchase item selection to supplier returns. Linked returns use the source purchase item's HSN/SAC, GST rate and tax mode. Unlinked returns use the product's current GST settings.
+- Stores GST snapshots on supplier returns and adds purchase/input-GST totals and HSN/SAC summaries to the GST report and CSV export.
+- Existing purchase receipt, inventory movement, supplier invoice/payment and supplier return posting flows are retained.
+- Added unit tests for intra-state, inter-state and inclusive GST calculations.
+
+Migration
+- New additive migration: prisma/migrations/20261225180000_purchase_gst_and_supplier_details/migration.sql
+- Existing records are preserved. New decimal columns default to zero; old purchases/returns are not retroactively recalculated.
+- SupplierInvoice.placeOfSupplyStateCode and purchase/return tax snapshots are new columns.
+
+Important operating notes
+- Enter the supplier GSTIN and state code on the supplier record. The first two GSTIN digits must match the state code.
+- Enter the actual place-of-supply state code from the supplier invoice when recording that invoice. Do not assume the supplier registration state is always the place of supply.
+- When creating a supplier return, select the original purchase item where possible. If no source is selected, the return uses the current product GST rate and may not reproduce the original invoice tax exactly.
+- Purchase GST is calculated from purchase-order item values and the product GST configuration. Compare it with the supplier's actual invoice, especially where freight, discounts or other invoice adjustments exist.
+- Existing inventory cost updates continue to use the purchase unit cost before GST. This batch does not decide whether GST is recoverable or non-recoverable for inventory costing.
+- The input-GST report is an operational summary only. It does not establish input-tax-credit eligibility, reconcile with GSTR-2B, or file statutory returns.
+
+Apply this ZIP over the existing StockSync-main project. Do not replace the project folder and do not reset or reseed the database.

@@ -1,0 +1,9 @@
+StockSync Batch 4 — Product-wise GST
+
+This batch builds on the Batch 3 schema and settings files. Product GST rate is nullable by design: existing products are not assigned an assumed rate. A cashier cannot complete a sale while any selected product has no configured GST rate, and the shop state code must be configured. HSN/SAC and GST amounts are snapshotted on sale and parked-sale line items.
+
+Tax calculations are based on the product GST rate and the shop's existing EXCLUSIVE / INCLUSIVE / NON_TAXABLE setting. The current state decision uses the selected customer's state code, falling back to the shop state code for an unregistered/walk-in customer. This is a software workflow assumption and must be reviewed for the actual place-of-supply rules applicable to the business.
+
+This is not a statutory GST compliance certification. Validate classification, rates, place of supply, invoice fields, rounding and reporting with a qualified GST professional before production use.
+
+Parked carts and quotes also store per-line HSN/SAC, rate and tax-component snapshots.

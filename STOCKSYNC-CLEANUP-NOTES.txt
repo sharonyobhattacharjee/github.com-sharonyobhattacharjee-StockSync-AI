@@ -1,0 +1,17 @@
+StockSync cleanup batch — branding and India defaults
+
+Included:
+- User-facing Vertex POS branding changed to StockSync / StockSync AI.
+- Package metadata renamed to stocksync-ai (package-lock updated consistently).
+- Currency display/defaults changed to ₹ / INR.
+- Locale changed from en-PH to en-IN.
+- Default timezone changed from Asia/Manila to Asia/Kolkata.
+- Onboarding and new seed defaults use zero branch tax rate; product GST configuration remains as previously implemented.
+- Additive migration updates only legacy PHP/₱/Asia/Manila shop settings and column defaults. It does not delete or recreate data.
+
+Compatibility intentionally preserved:
+- Existing demo login email addresses are unchanged.
+- Legacy cash-drawer bridge identifiers and offline local-storage keys are unchanged so existing hardware integrations and saved offline carts are not broken.
+- Existing migrations were not edited.
+
+After extraction, run prisma validate, prisma generate, prisma migrate deploy, npm run typecheck, npm test, and npm run build. Do not run seed or reset commands.
