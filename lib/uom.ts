@@ -7,9 +7,6 @@ export const DEFAULT_UNITS_OF_MEASURE = [
   { code: 'PACK', name: 'Pack', isBase: false }
 ] as const;
 
-export function normalizeUomCode(value: string) {
-  return value.trim().toUpperCase();
-}
 
 export async function ensureUnitsOfMeasure(shopId: string) {
   await prisma.$transaction(
@@ -46,15 +43,5 @@ export async function ensureUnitsOfMeasure(shopId: string) {
   });
 }
 
-export function summarizeConversions(
-  conversions: Array<{ unitName: string; ratioToBase: number }>,
-  baseUnitName: string | null | undefined
-) {
-  if (!conversions.length || !baseUnitName) {
-    return 'No pack conversions';
-  }
 
-  return conversions
-    .map((conversion) => `1 ${conversion.unitName.toLowerCase()} = ${conversion.ratioToBase} ${baseUnitName.toLowerCase()}${conversion.ratioToBase === 1 ? '' : 's'}`)
-    .join(' • ');
-}
+export { normalizeUomCode, summarizeConversions } from './uom-utils';

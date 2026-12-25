@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { type FormEvent, useMemo, useState } from 'react';
 import Button from '@/components/ui/Button';
 import Input from '@/components/ui/Input';
-import { summarizeConversions } from '@/lib/uom';
+import { summarizeConversions } from '@/lib/uom-utils';
 import { buildVariantLabel } from '@/lib/product-merchandising';
 
 type Product = {

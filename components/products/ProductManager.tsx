@@ -13,7 +13,7 @@ import {
   buildVariantLabel,
   getMarginSummary
 } from '@/lib/product-merchandising';
-import { summarizeConversions } from '@/lib/uom';
+import { summarizeConversions } from '@/lib/uom-utils';
 
 type Category = { id: string; name: string; parentId: string | null };
 type UnitOfMeasure = { id: string; code: string; name: string; isBase: boolean };

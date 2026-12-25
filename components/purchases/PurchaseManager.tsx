@@ -18,7 +18,7 @@ import {
   payableStatusTone,
   purchaseStatusTone
 } from '@/lib/purchases';
-import { summarizeConversions } from '@/lib/uom';
+import { summarizeConversions } from '@/lib/uom-utils';
 
 type Supplier = { id: string; name: string };
 type UnitOfMeasure = { id: string; code: string; name: string; isBase: boolean };
